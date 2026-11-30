@@ -104,7 +104,8 @@ svg.ic{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.5;stro
 .modal p{margin:12px 0 0}
 .modal ul{text-align:left;margin:14px 0 0;padding-left:20px}
 .modal li{margin:8px 0}
-.modal input[type=text]{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.modal input[type=text],.modal select{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+#qty{display:none;margin-top:14px;text-align:left}#qty.show{display:block}#qty label{font-size:14px}.modal select{margin-top:6px;appearance:auto}
 .opts{display:flex;gap:10px;margin-top:14px}
 .opts label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
 .opts input{accent-color:var(--accent)}
@@ -212,7 +213,8 @@ footer a{font:400 17px "Playfair Display",serif;color:var(--accent);cursor:point
 
 <script>
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSfxHX0rIADa7XCRxP0uzTeoziBfUSnCG-mJCdUn8xragh7WRg/formResponse";
-var E_NOMBRE="entry.539783822",E_ASISTE="entry.306488191";
+var E_NOMBRE="entry.539783822",E_ASISTE="entry.306488191",E_CANT="entry.946810759";
+var CANT={1:"Sol@",2:"2 personas",3:"3 personas",4:"4 personas",5:"5 personas"};
 var OPC={si:"¡Sí, confirmo la confirmación!",no:"No puedo :("};
 var T=new Date("2026-12-19T11:00:00-05:00");
 var EVT={titulo:"Quince años de Rommy",ini:"20261219T160000Z",fin:"20261219T170000Z",lugar:"Santuario Nuestra Señora de Los Dolores, Aloasí",nota:"Misa a las 11:00 a. m. Almuerzo desde la 1:00 p. m. en All Limón Restaurante."};
@@ -319,7 +321,7 @@ var ocal="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/ac
 var ov=document.getElementById("ov"),md=document.getElementById("md"),last=null;
 var M={
  cal:'<h3>Agendar</h3><p>Guarde la fecha en su calendario.</p><div class="cal"><a class="btn" href="'+gcal+'" target="_blank" rel="noopener">Google Calendar</a><a class="btn ghost" href="'+ocal+'" target="_blank" rel="noopener">Outlook.com</a><button class="btn ghost" id="bIcs">Apple u Outlook (archivo .ics)</button></div><button class="btn ghost" data-close>Cerrar</button>',
- rsvp:'<h3>¿Asistirás a mis quince?</h3><div class="sep"></div><input type="text" id="fn" placeholder="Nombre y apellido" autocomplete="name"><div class="opts"><label><input type="radio" name="as" value="si">¡Sí, confirmo!</label><label><input type="radio" name="as" value="no">No puedo :(</label></div><div class="err" id="er" role="alert"></div><button class="btn" id="go">Enviar</button> <button class="btn ghost" data-close>Cerrar</button>',
+ rsvp:'<h3>¿Asistirás a mis quince?</h3><div class="sep"></div><input type="text" id="fn" placeholder="Nombre y apellido" autocomplete="name"><div class="opts"><label><input type="radio" name="as" value="si">¡Sí, confirmo!</label><label><input type="radio" name="as" value="no">No puedo :(</label></div><div id="qty"><label for="cn">¿Cuántas personas asistirán, contándole a usted?</label><select id="cn"><option value="">Seleccione…</option><option value="1">Solo(a) yo</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select></div><div class="err" id="er" role="alert"></div><button class="btn" id="go">Enviar</button> <button class="btn ghost" data-close>Cerrar</button>',
  dress:'<h3>Dress code</h3><div class="sep"></div><p>Semiformal y cómodo: la misa y la fiesta piden ropa arreglada, con libertad para bailar.</p><p>Les agradecemos dejar los jeans y la ropa deportiva para otra ocasión.</p><p>El fucsia y el blanco están reservados para la quinceañera y su corte.</p><button class="btn" data-close>Entendido</button>',
  tips:'<h3>Tips y notas</h3><div class="sep"></div><ul><li>Para que la comida llegue calientita y la fiesta salga completa, les pedimos estar en el salón antes de la 1:00 p. m.</li><li>Confirmen su asistencia lo más pronto posible: así podemos organizar todo con tiempo.</li></ul><button class="btn" data-close>Entendido</button>',
  gift:'<h3>Regalos</h3><div class="sep"></div><p>Lo más valioso es compartir este día con ustedes. Si quieren sumar algo a mi sueño de quince años, pueden traerlo en un sobre cerrado, y lo guardaré con gratitud.</p><button class="btn" data-close>Cerrar</button>'
@@ -328,15 +330,16 @@ function openM(k){
   last=document.activeElement;md.innerHTML=M[k];ov.classList.add("show");document.body.style.overflow="hidden";
   var f=md.querySelector("input[type=text],button,a");if(f)f.focus();
   if(k==="cal")document.getElementById("bIcs").onclick=ics;
-  if(k==="rsvp")document.getElementById("go").onclick=send;
+  if(k==="rsvp"){document.getElementById("go").onclick=send;md.addEventListener("change",showQty)}
 }
 function closeM(){ov.classList.remove("show");document.body.style.overflow="";if(last&&last.focus)last.focus()}
+function showQty(){var r=md.querySelector("input[name=as]:checked"),q=document.getElementById("qty");if(q)q.classList.toggle("show",!!r&&r.value==="si")}
 function send(){
   var n=document.getElementById("fn").value.trim(),r=md.querySelector("input[name=as]:checked"),er=document.getElementById("er"),b=document.getElementById("go");
-  if(n.length<3){er.textContent="Escribe tu nombre y apellido.";document.getElementById("fn").focus();return}
-  if(!r){er.textContent="Elige una opción.";return}
+  if(n.length<3){er.textContent="Escriba su nombre y apellido.";document.getElementById("fn").focus();return}
+  if(!r){er.textContent="Elija una opción.";return}
   er.textContent="";b.disabled=true;b.textContent="Enviando…";
-  var body=new URLSearchParams();body.append(E_NOMBRE,n);body.append(E_ASISTE,OPC[r.value]);body.append(E_ASISTE+"_sentinel","");body.append("fvv","1");body.append("pageHistory","0");
+  var body=new URLSearchParams();body.append(E_NOMBRE,n);body.append(E_ASISTE,OPC[r.value]);body.append(E_ASISTE+"_sentinel","");var cn=document.getElementById("cn").value;if(r.value==="si"&&cn)body.append(E_CANT,CANT[cn]);body.append(E_CANT+"_sentinel","");body.append("fvv","1");body.append("pageHistory","0");
   fetch(FORM,{method:"POST",mode:"no-cors",body:body}).then(function(){
     md.innerHTML=r.value==="si"?'<h3>¡Gracias, '+n.split(" ")[0].replace(/[<>&"]/g,"")+'!</h3><p>Su confirmación quedó registrada. Los espero con mucho cariño.</p><button class="btn" data-close>Cerrar</button>':'<h3>Gracias por avisar</h3><p>Su respuesta quedó registrada. Lo vamos a extrañar.</p><button class="btn" data-close>Cerrar</button>';
   }).catch(function(){b.disabled=false;b.textContent="Enviar";er.textContent="No se pudo enviar. Revise su conexión e inténtelo de nuevo."});
