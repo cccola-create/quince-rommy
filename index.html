@@ -219,15 +219,17 @@ var EVT={titulo:"Quince años de Rommy",ini:"20261219T160000Z",fin:"20261219T170
 
 /* fotos: primero la carpeta del sitio; si falta, miniatura de Drive; si falla, marcador */
 var DRIVE={portada:"1pjePdPjI8jh0qyHfq-JDLZdSg1kXrC0l",g1:"1wrq5RNNepyBKz9bPe_cCIiEbhUrNY_pU",g2:"1YdCJyZi-WwWKcfc1LNATB1BoI3dwbgn4",g3:"13qpTWlbRiSyCcKzH4wIVG9oI0sgJWRSA",g4:"1ZwwUBZ5yDOc0tJxBqP7MD1KiXQhcN8-l",g5:"1hlrjEWdLLxdM311wbJgyTvGUSPSNMOYZ",g6:"1W16Jl31x7dDnPNYwysYjkKUWFEr5G9Zr",g7:"1uGaA2FDLcubaDsqBVrb_tamlaIVaa6mU",g8:"1SKdMHndvYjpGh6mgmNNm3vp3poiHdg9X",g9:"1Qjw4T6C3ufSKNjwAfDyJkaXwt-jWFdB0",g10:"1lBd9u32oFc0jyQsMSbPqqaCkA7qvUevE"};
-function local(k){return k==="portada"?"img/portada.jpg":"img/galeria-"+k.slice(1)+".jpg"}
+function local(k,n){var b=k==="portada"?"img/portada":"img/galeria-"+k.slice(1);return b+[".jpg",".jpeg",".png"][n]}
 function loadImg(box){
-  var k=box.dataset.img,im=new Image();
+  var k=box.dataset.img,im=new Image(),n=0;
   im.alt=box.dataset.alt||"";im.decoding="async";if(k!=="portada")im.loading="lazy";
   im.onerror=function(){
-    if(!im.dataset.t){im.dataset.t="1";im.src="https://drive.google.com/thumbnail?id="+DRIVE[k]+"&sz=w1200"}
+    n++;
+    if(n<3){im.src=local(k,n)}
+    else if(n===3){im.src="https://drive.google.com/thumbnail?id="+DRIVE[k]+"&sz=w1200"}
     else{im.remove();box.classList.add("empty")}
   };
-  im.src=local(k);box.prepend(im);
+  im.src=local(k,0);box.prepend(im);
 }
 
 /* galeria */
