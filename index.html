@@ -140,7 +140,7 @@ footer a{font:400 17px "Playfair Display",serif;color:var(--accent);cursor:point
     <div class="xv">Mis XV años</div>
     <div class="rule"></div>
     <p class="phrase">Los sueños comienzan a los quince, y quiero celebrarlos contigo.</p>
-    <div class="when">Sábado 19 de diciembre · Misa 11:00 a. m.</div>
+    <div class="when">Sábado 19 de diciembre · Misa 12:00 del día</div>
   </div>
 </section>
 
@@ -155,9 +155,9 @@ footer a{font:400 17px "Playfair Display",serif;color:var(--accent);cursor:point
     <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38 L12 14 L21 25 L24 10 L27 25 L36 14 L40 38 Z"/></svg>
     <h2 class="t">Misa y celebración</h2><div class="sep"></div>
     <h3>Misa</h3>
-    <p>Sábado 19 de diciembre · 11:00 a. m.</p>
-    <p>Santuario Nuestra Señora de Los Dolores, Aloasí</p>
-    <a class="btn ghost" href="https://maps.app.goo.gl/BcWJkFToNgzznfA87" target="_blank" rel="noopener">¿Cómo llegar?</a>
+    <p>Sábado 19 de diciembre · 12:00 del día</p>
+    <p>Parroquia Santiago Apóstol, Machachi</p>
+    <a class="btn ghost" href="https://maps.app.goo.gl/XGDgswgNqhQ43oHPA" target="_blank" rel="noopener">¿Cómo llegar?</a>
     <h3>Recepción</h3>
     <p>Almuerzo desde la 1:00 p. m.</p>
     <p>All Limón Restaurante</p>
@@ -216,8 +216,8 @@ var FORM="https://docs.google.com/forms/d/e/1FAIpQLSfxHX0rIADa7XCRxP0uzTeoziBfUS
 var E_NOMBRE="entry.539783822",E_ASISTE="entry.306488191",E_CANT="entry.946810759";
 var CANT={1:"Sol@",2:"2 personas",3:"3 personas",4:"4 personas",5:"5 personas"};
 var OPC={si:"¡Sí, confirmo la confirmación!",no:"No puedo :("};
-var T=new Date("2026-12-19T11:00:00-05:00");
-var EVT={titulo:"Quince años de Rommy",ini:"20261219T160000Z",fin:"20261219T170000Z",lugar:"Santuario Nuestra Señora de Los Dolores, Aloasí",nota:"Misa a las 11:00 a. m. Almuerzo desde la 1:00 p. m. en All Limón Restaurante."};
+var T=new Date("2026-12-19T12:00:00-05:00");
+var EVT={titulo:"Quince años de Rommy",ini:"20261219T170000Z",fin:"20261219T180000Z",lugar:"Parroquia Santiago Apóstol, Machachi",nota:"Misa a las 12:00 del día. Almuerzo desde la 1:00 p. m. en All Limón Restaurante."};
 
 /* fotos: primero la carpeta del sitio; si falta, miniatura de Drive; si falla, marcador */
 var DRIVE={portada:"1pjePdPjI8jh0qyHfq-JDLZdSg1kXrC0l",g1:"1wrq5RNNepyBKz9bPe_cCIiEbhUrNY_pU",g2:"1YdCJyZi-WwWKcfc1LNATB1BoI3dwbgn4",g3:"13qpTWlbRiSyCcKzH4wIVG9oI0sgJWRSA",g4:"1ZwwUBZ5yDOc0tJxBqP7MD1KiXQhcN8-l",g5:"1hlrjEWdLLxdM311wbJgyTvGUSPSNMOYZ",g6:"1W16Jl31x7dDnPNYwysYjkKUWFEr5G9Zr",g7:"1uGaA2FDLcubaDsqBVrb_tamlaIVaa6mU",g8:"1SKdMHndvYjpGh6mgmNNm3vp3poiHdg9X",g9:"1Qjw4T6C3ufSKNjwAfDyJkaXwt-jWFdB0",g10:"1lBd9u32oFc0jyQsMSbPqqaCkA7qvUevE"};
@@ -315,7 +315,7 @@ function ics(){
   a.href=URL.createObjectURL(b);a.download="quince-anos-rommy.ics";document.body.appendChild(a);a.click();a.remove();
 }
 var gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+enc(EVT.titulo)+"&dates="+EVT.ini+"/"+EVT.fin+"&details="+enc(EVT.nota)+"&location="+enc(EVT.lugar);
-var ocal="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rootpath=/calendar/view/Month&subject="+enc(EVT.titulo)+"&startdt=2026-12-19T16:00:00Z&enddt=2026-12-19T17:00:00Z&location="+enc(EVT.lugar)+"&body="+enc(EVT.nota);
+var ocal="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rootpath=/calendar/view/Month&subject="+enc(EVT.titulo)+"&startdt=2026-12-19T17:00:00Z&enddt=2026-12-19T18:00:00Z&location="+enc(EVT.lugar)+"&body="+enc(EVT.nota);
 
 /* ventanas */
 var ov=document.getElementById("ov"),md=document.getElementById("md"),last=null;
